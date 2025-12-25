@@ -1,0 +1,54 @@
+# Metal Miner Alpha Framework Configuration
+
+universe:
+  tickers:
+    - NEM     # Newmont
+    - GOLD    # Barrick Gold
+    - AEM     # Agnico Eagle
+    - HL      # Hecla Mining
+    - PAAS    # Pan American Silver
+    - AG      # First Majestic Silver
+    - MAG     # MAG Silver
+    - WPM     # Wheaton Precious Metals (streamer)
+    - FNV     # Franco-Nevada (streamer)
+
+factors:
+  gold: "GC=F"        # Gold futures
+  silver: "SI=F"      # Silver futures
+  market: "SPY"       # S&P 500
+  gdx: "GDX"          # Gold miners ETF
+  sil: "SIL"          # Silver miners ETF
+  dxy: "DX-Y.NYB"     # US Dollar Index
+  oil: "CL=F"         # WTI Crude
+
+data:
+  start_date: "2015-01-01"
+  end_date: null  # null = today
+  cache_days: 1   # Cache validity in days
+
+model:
+  windows: [63, 126]  # Quarter and half-year
+  robust: true        # Use Huber regression
+  min_obs: 40         # Minimum observations required
+
+signals:
+  cum_resid_window: 10    # Days to cumulate residuals
+  zscore_lookback: 252    # ~1 year for z-score standardization
+  min_zscore: -2.0        # Threshold for considering signals
+  max_zscore: 2.0
+
+portfolio:
+  long_quantile: 0.2   # Bottom 20% z-scores
+  short_quantile: 0.8  # Top 20% z-scores
+  max_weight: 0.15     # Max position size
+  beta_neutral: true   # Neutralize market beta
+  rebalance_days: 5    # Rebalance frequency
+
+costs:
+  bps_per_side: 10   # Transaction cost
+  slippage_bps: 5    # Slippage estimate
+  borrow_bps: 50     # Annual short borrow cost
+
+backtest:
+  min_liquidity_adv: 100000  # Minimum average daily volume
+  max_position_pct_adv: 0.05 # Max 5% of ADV per position

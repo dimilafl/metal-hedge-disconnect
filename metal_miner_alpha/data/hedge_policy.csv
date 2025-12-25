@@ -1,0 +1,10 @@
+ticker,asof_date,hedge_ratio,notes,source
+HL,2015-01-01,0.15,Historical baseline estimate,manual
+NEM,2015-01-01,0.00,Historically minimal hedging,manual
+GOLD,2015-01-01,0.05,Small hedge book,manual
+AEM,2015-01-01,0.00,No hedging policy,manual
+PAAS,2015-01-01,0.20,Moderate silver hedging,manual
+AG,2015-01-01,0.10,Small hedge position,manual
+MAG,2015-01-01,0.00,No hedging pre-production,manual
+WPM,2015-01-01,0.00,Streamer - no production hedging,manual
+FNV,2015-01-01,0.00,Streamer - no production hedging,manual
